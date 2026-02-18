@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechLab Rwanda</title> 
+    <link rel="icon" type="image/jpg" href="https://image2url.com/r2/default/images/1769373684836-9e9866aa-66cd-4c49-a130-8f2cdab42045.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #06b6d4;
+            --secondary: #6366f1;
+            --dark: #020617;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--dark);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+        .hero-bg-section {
+            background-image: linear-gradient(to bottom, rgba(2, 6, 23, 0.7), rgba(2, 6, 23, 0.9)), url('https://image2url.com/r2/default/images/1769333388555-d3844b00-02ce-42d4-8b65-dfda560849a9.jpg');
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+            padding: 80px 20px; border-radius: 24px; border: 1px solid rgba(6, 182, 212, 0.2);
+            position: relative; overflow: hidden; animation: colorShift 10s infinite alternate linear;
+        }
+
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg); box-shadow: 0 0 30px rgba(6, 182, 212, 0.1); }
+            50% { filter: hue-rotate(45deg); box-shadow: 0 0 60px rgba(99, 102, 241, 0.2); }
+            100% { filter: hue-rotate(-45deg); box-shadow: 0 0 30px rgba(6, 182, 212, 0.1); }
+        }
+
+        .mesh-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.15) 0, transparent 50%), 
+                              radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.15) 0, transparent 50%);
+            z-index: -2;
+        }
+
+        .grid-overlay {
+            position: fixed; inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px; z-index: -1;
+            mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+        }
+
+        .perspective-1000 { perspective: 1000px; }
+        .stat-card-3d {
+            position: relative; padding: 2.5rem 1.5rem; background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px;
+            transition: transform 0.1s ease-out, border-color 0.4s ease; transform-style: preserve-3d; cursor: pointer;
+        }
+        .stat-card-3d:hover { border-color: var(--primary); background: rgba(15, 23, 42, 0.8); }
+        .stat-content { transform: translateZ(40px); }
+        .stat-bar-glow { height: 2px; width: 40px; background: var(--primary); margin: 1rem auto 0; box-shadow: 0 0 15px var(--primary); position: relative; overflow: hidden; }
+        .stat-bar-glow::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, white, transparent); animation: shine 3s infinite; }
+        @keyframes shine { 0% { left: -100%; } 20% { left: 100%; } 100% { left: 100%; } }
+
+        .innovative-card { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); position: relative; transition: all 0.4s ease; clip-path: polygon(0 0, 95% 0, 100% 5%, 100% 100%, 5% 100%, 0 95%); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .lab-image-card { overflow: hidden; border-radius: 12px; border: 1px solid rgba(6, 182, 212, 0.2); position: relative; height: 300px; }
+        .lab-image-card img { transition: transform 0.7s ease; width: 100%; height: 100%; object-fit: cover; }
+        .lab-image-card:hover img { transform: scale(1.1); }
+        @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+
+.portal-overlay {
+    position: fixed; 
+    inset: 0; 
+    z-index: 100; 
+    display: none;
+    align-items: flex-start; 
+    justify-content: center; 
+    padding: 40px 20px; 
+    background: rgba(2, 6, 23, 0.9); 
+    backdrop-filter: blur(10px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+        .orb-glow-portal {
+            position: absolute; bottom: -100px; left: 50%; transform: translateX(-50%);
+            width: 600px; height: 300px; background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
+            z-index: -1;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .access-card {
+            background-image: linear-gradient(rgba(3, 0, 20, 0.8), rgba(3, 0, 20, 0.8)), url('https://image2url.com/r2/default/images/1769333185072-f29930fc-b7a0-418b-8d5a-62f9f6ef0310.jpg');
+            background-size: cover; border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 30px;
+        }
+        .glass-input { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: white; transition: all 0.3s ease; }
+        .glass-input.invalid { border-color: #ef4444; box-shadow: 0 0 10px rgba(239, 68, 68, 0.2); }
+        .glass-input.valid { border-color: #22c55e; box-shadow: 0 0 10px rgba(34, 197, 94, 0.2); }
+        .loader-spin { animation: spin 1.5s linear infinite; }
+        @keyframes pulse-glow { 0% { box-shadow: 0 0 5px rgba(99, 102, 241, 0.4); } 50% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.8); } 100% { box-shadow: 0 0 5px rgba(99, 102, 241, 0.4); } }
+        .btn-ready { animation: pulse-glow 2s infinite; }
+
+.stat-card-3d {
+    position: relative;
+    overflow: hidden; 
+}
+
+.stat-card-3d::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        transparent, 
+        rgba(6, 182, 212, 0.3), 
+        transparent 30%
+    );
+    animation: rotateBorder 4s linear infinite;
+    z-index: 0;
+}
+
+.stat-card-3d::after {
+    content: '';
+    position: absolute;
+    inset: 1px; 
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 11px;
+    z-index: 0;
+}
+
+@keyframes rotateBorder {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.stat-content {
+    position: relative;
+    z-index: 10;
+}
+
+@media (max-width: 640px) {
+    .stat-number {
+        font-size: 2.5rem !important; 
+    }
+}
+
+#main-panel {
+    position: relative;
+    overflow: hidden; 
+    background: rgba(15, 23, 42, 0.8); 
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+#main-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('https://image2url.com/r2/default/images/1769333185072-f29930fc-b7a0-418b-8d5a-62f9f6ef0310.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3; 
+    z-index: -1; 
+}
+
+.glass-panel {
+    box-shadow: 0 0 50px -10px rgba(99, 102, 241, 0.3);
+}
+    </style>
+</head>
+<body>
+
+    <div class="mesh-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 py-4 px-6 md:px-8 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4 group cursor-pointer">
+                <div class="relative flex items-center justify-center">
+                    <div class="absolute -inset-1 bg-gradient-to-tr from-cyan-500 to-indigo-600 rounded-lg blur opacity-20 group-hover:opacity-60 transition duration-500"></div>
+                    <div class="relative bg-slate-900/80 border border-white/20 rounded-lg p-1 backdrop-blur-sm shadow-xl overflow-hidden">
+                        <img src="https://image2url.com/r2/default/images/1769332907465-0ec91cee-2f68-49b7-af8f-df6ac7526b84.jpg" alt="TechLab Logo" class="h-10 w-auto sm:h-14 object-contain transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                </div>
+                <h1 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+                    <span class="text-cyan-400">TechLab</span>_rwanda
+                    <span class="block text-cyan-500/80 font-bold text-[8px] sm:text-xs uppercase tracking-wider">Start Learning, Start Working</span>
+                </h1>
+            </div>
+
+            <div class="hidden md:flex gap-8 items-center">
+                <a href="#" class="text-xs font-bold tracking-widest hover:text-cyan-400 text-white transition">HOME</a>
+                <a href="#history" class="text-xs font-bold tracking-widest text-gray-400 hover:text-cyan-400 transition">HISTORY</a>
+                <a href="#stats" class="text-xs font-bold tracking-widest text-gray-400 hover:text-cyan-400 transition">IMPACT</a>
+                <a href="#contact" class="text-xs font-bold tracking-widest text-gray-400 hover:text-cyan-400 transition">CONTACT</a>
+                <button onclick="secondary()" class="border border-cyan-400 text-cyan-400 px-6 py-2 text-xs font-bold hover:bg-cyan-400 hover:text-slate-950 transition-all">
+                    APPLY NOW
+                </button>
+            </div>
+            <button id="menu-btn" class="md:hidden text-white text-2xl focus:outline-none"><i class="fas fa-bars" id="menu-icon"></i></button>
+        </div>
+        <div id="mobile-nav-links" class="hidden md:hidden flex flex-col space-y-4 mt-4 text-center pb-6">
+            <a href="#" class="text-sm font-bold tracking-widest hover:text-cyan-400 text-white">HOME</a>
+            <a href="#history" class="text-sm font-bold tracking-widest text-gray-400 hover:text-cyan-400">HISTORY</a>
+            <a href="#stats" class="text-sm font-bold tracking-widest text-gray-400 hover:text-cyan-400">IMPACT</a>
+           <button onclick="secondary()" class="mx-10 border border-cyan-400 text-cyan-400 py-4 text-sm font-bold hover:bg-cyan-400 hover:text-slate-950 transition-all">APPLY NOW</button>
+        </div>
+    </nav>
+
+    <main class="relative pt-40 pb-20 px-4">
+        <header class="max-w-5xl mx-auto text-center mb-24 reveal hero-bg-section">
+            <div class="flex justify-center items-center gap-4 mb-6">
+                <div class="h-[1px] w-12 bg-cyan-500/50"></div>
+                <span class="text-xs font-extrabold tracking-[0.4em] text-cyan-400 uppercase">Engineering the Future</span>
+                <div class="h-[1px] w-12 bg-cyan-500/50"></div>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Welcome to Techlab</h2>
+            <p class="mt-4 text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto">
+                "Stop studying the future—start building it. TechLab Rwanda turns classroom knowledge into industry-ready skills for the next wave of tech leaders.At TechLab Rwanda, we provide the tools and mentorship to turn students into world-class digital architects.""
+            </p>
+            <div class="mt-8 inline-flex items-center gap-4 bg-cyan-500/5 border border-cyan-500/20 p-4 rounded-lg backdrop-blur-md">
+                <i class="fas fa-bolt text-cyan-400 animate-pulse"></i>
+                <p class="text-sm tracking-wide">
+                    <span class="text-cyan-400 font-bold uppercase">New for 2026:</span>
+                    Our Industrial Internship track is now open to <button onclick="secondary()" class="text-white border-b border-cyan-500">Secondary Level students.</button>
+                </p>
+            </div>
+        </header>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 mb-32">
+            <div onclick="secondary()" class="innovative-card p-10 cursor-pointer group reveal block">
+                <div class="flex justify-between items-start mb-8">
+                    <div class="w-12 h-12 border border-cyan-500/30 flex items-center justify-center group-hover:bg-cyan-500 transition-all">
+                        <i class="fas fa-rocket text-xl text-cyan-400 group-hover:text-slate-950"></i>
+                    </div>
+                    <span class="text-[10px] font-extrabold text-gray-600">LEVEL_01</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Secondary level</h2> <br>
+                <p class="text-gray-400 mb-8 leading-relaxed">Early-access foundations in Web3, AI, and Software Architecture for high-school innovators.</p>
+                <div class="flex items-center text-xs font-bold tracking-[0.2em] text-cyan-400 uppercase group-hover:gap-6 transition-all">Start Exploration <i class="fas fa-arrow-right ml-2"></i></div>
+            </div>
+
+            <div onclick="openPortal()" class="innovative-card p-10 cursor-pointer group reveal block">
+                <div class="flex justify-between items-start mb-8">
+                    <div class="w-12 h-12 border border-indigo-500/30 flex items-center justify-center group-hover:bg-indigo-500 transition-all">
+                        <i class="fas fa-shield-halved text-xl text-indigo-400 group-hover:text-white"></i>
+                    </div>
+                    <span class="text-[10px] font-extrabold text-gray-600">LEVEL_02</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">University track</h2> <br>
+                <p class="text-gray-400 mb-8 leading-relaxed">Professional industrial internships focused on enterprise-grade production and agile workflows.</p>
+                <div class="flex items-center text-xs font-bold tracking-[0.2em] text-indigo-400 uppercase group-hover:gap-6 transition-all">Enter Internship <i class="fas fa-arrow-right ml-2"></i></div>
+            </div>
+        </div>
+
+         <div id="history" class="max-w-6xl mx-auto mb-32 reveal">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-4">
+                    <h2 class="text-4xl font-extrabold font-bold leading-tight uppercase">
+                        Our <span class="text-cyan-400">Simple</span><br/>Story
+                    </h2>
+                    <div class="h-1 w-20 bg-cyan-500 mt-6"></div>
+                </div>
+                <div class="lg:col-span-8 space-y-8 border-l border-white/10 pl-10">
+                    <p class="text-xl text-white font-medium">
+                        TechLab Rwanda was created to solve one big problem: <span class="text-cyan-400">School teaches you the books, but we teach you the work.</span>
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        For a long time, we only helped University students. Together, we finished more than <span class="text-white font-bold">550 real-world projects</span>. We worked with big companies to build Iot project, websites, and smart technology. Our students don't just sit in class—they build real things that people use.
+                    </p>
+                    <div class="bg-white/5 p-6 border-r-4 border-cyan-500">
+                        <p class="text-gray-200">
+                            <span class="text-cyan-400 font-bold uppercase tracking-widest text-xs block mb-2">What is new?</span>
+                            In 2026, we are opening our doors to<span onclick="secondary()" class="text-white underline decoration-cyan-500">Secondary School students</span> for the first time. You don't have to wait until University to become an expert. If you have the passion, we have the tools to help you start your career right now.
+                        </p>
+                    </div>
+                    <p class="text-cyan-500 font-extrabold text-sm italic tracking-wide">
+                        "We believe that age doesn't matter. If you can dream it, we can help you build it."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-24 reveal">
+            <div class="lab-image-card">
+                <img src="https://image2url.com/r2/default/images/1769332491649-6e12ee96-0d30-4029-920a-ba0f93e6061c.webp" alt="Lab 1">
+                <div class="absolute bottom-4 left-4"><span class="text-cyan-400 text-[10px] font-bold tracking-widest">SESSION_01</span><h4 class="text-white font-bold">Hardware Engineering</h4></div>
+            </div>
+            <div class="lab-image-card"><img src="https://image2url.com/r2/default/images/1769332649717-cfa294d9-5164-4c16-944c-2a4a14c5415c.webp" alt="Lab 2"><div class="absolute bottom-4 left-4"><span class="text-cyan-400 text-[10px] font-bold tracking-widest">SESSION_02</span><h4 class="text-white font-bold">Software Collaborative</h4></div></div>
+            <div class="lab-image-card"><img src="https://image2url.com/r2/default/images/1769332718557-90f3c9bc-418c-4f83-8638-a215acdcda87.webp" alt="Lab 3"><div class="absolute bottom-4 left-4"><span class="text-cyan-400 text-[10px] font-bold tracking-widest">SESSION_03</span><h4 class="text-white font-bold">IoT Systems Dev</h4></div></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto text-center mb-32 reveal">
+            <h3 class="text-gray-400 font-bold text-sm tracking-[0.3em] uppercase mb-8">Ready to choose your path?</h3>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <button onclick="secondary()" class="bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-xs py-5 px-10 tracking-widest flex items-center justify-center gap-3">CONTINUE AS SECONDARY <i class="fas fa-chevron-right text-[10px]"></i></button>
+                <button onclick="openPortal()" class="bg-transparent border border-indigo-500 text-indigo-400 hover:bg-indigo-500 hover:text-white font-extrabold text-xs py-5 px-10 tracking-widest flex items-center justify-center gap-3">UNIVERSITY TRACK <i class="fas fa-graduation-cap text-[10px]"></i></button>
+            </div>
+        </div>
+
+<section id="stats" class="max-w-6xl mx-auto py-32 reveal">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 perspective-1000">
+        <div class="stat-card-3d group">
+            <div class="stat-content">
+                <div class="text-[10px] font-extrabold text-cyan-400 mb-4 tracking-[0.3em] uppercase">Success_Rate</div>
+                <div class="stat-number text-4xl sm:text-6xl font-black font-orbitron mb-2 text-white">95%</div>
+                <div class="stat-bar-glow"></div>
+            </div>
+        </div>
+
+        <div class="stat-card-3d group">
+            <div class="stat-content">
+                <div class="text-[10px] font-extrabold text-cyan-400 mb-4 tracking-[0.3em] uppercase">Projects_Built</div>
+                <div class="stat-number text-4xl sm:text-6xl font-black font-orbitron mb-2 text-white counter" data-target="550">0</div>
+                <div class="stat-bar-glow"></div>
+            </div>
+        </div>
+
+        <div class="stat-card-3d group">
+            <div class="stat-content">
+                <div class="text-[10px] font-extrabold text-cyan-400 mb-4 tracking-[0.3em] uppercase">Partners</div>
+                <div class="stat-number text-4xl sm:text-6xl font-black font-orbitron mb-2 text-white counter" data-target="15">0</div>
+                <div class="stat-bar-glow"></div>
+            </div>
+        </div>
+
+        <div class="stat-card-3d group">
+            <div class="stat-content">
+                <div class="text-[10px] font-extrabold text-cyan-400 mb-4 tracking-[0.3em] uppercase">Track</div>
+                <div class="stat-number text-4xl sm:text-6xl font-black font-orbitron mb-2 text-white counter" data-target="2">0</div>
+                <div class="stat-bar-glow"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <section id="contact" class="relative py-24 border-t border-white/10 overflow-hidden">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/5 rounded-full blur-[120px] -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row justify-between items-center gap-16 reveal">
+        
+        <div class="lg:w-1/2 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-6">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                </span>
+                <span class="text-[10px] font-bold tracking-widest text-cyan-400 uppercase">Live Location</span>
+            </div>
+            
+            <h3 class="text-4xl font-extrabold text-white mb-6 font-orbitron tracking-tight">Find Us</h3>
+            <p class="text-2xl text-gray-200 mb-4">
+                <span class="text-cyan-400 font-bold uppercase text-sm tracking-widest block mb-1">HQ_ADDRESS:</span>
+                Nyarugenge, Kigali, Rwanda
+            </p>
+            <p class="text-gray-400 max-w-lg leading-relaxed mb-10">
+                We are located in the heart of Kigali's techlab, easily accessible for students from across the region. Step into the future of digital engineering.
+            </p>
+        </div>
+
+        <div id="contact" class="lg:w-1/3 w-full">
+            <div class="innovative-card p-8 border-cyan-500/20 backdrop-blur-xl bg-slate-900/40 relative">
+                <div class="absolute inset-0 w-full h-[2px] bg-gradient-to-r from-transparent via-cyan-500 to-transparent top-0 animate-[scan_3s_linear_infinite] opacity-30"></div>
+                
+                <h4 class="text-xl font-bold text-white mb-8 font-orbitron text-center tracking-widest border-b border-white/5 pb-4">GET STARTED TODAY</h4>
+                
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4 group cursor-pointer">
+                        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-cyan-500 transition-colors">
+                            <i class="fas fa-phone text-cyan-400"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-gray-500 font-bold uppercase">Call Line 01</span>
+                            <span class="text-gray-200 font-medium tracking-wide">(+250) 794934827</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 group cursor-pointer">
+                        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-cyan-500 transition-colors">
+                            <i class="fas fa-phone text-cyan-400"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-gray-500 font-bold uppercase">Call Line 02</span>
+                            <span class="text-gray-200 font-medium tracking-wide">(+250) 794685710</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 group cursor-pointer">
+                        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-indigo-500 transition-colors">
+                            <i class="fas fa-envelope text-indigo-400"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-gray-500 font-bold uppercase">Official Mail</span>
+                            <span class="text-gray-200 font-medium tracking-wide">techlabrwanda@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/250794934827" target="_blank" 
+                   class="mt-10 w-full flex items-center justify-center gap-3 py-4 rounded-sm text-white bg-green-600/10 border border-green-600/30 hover:bg-green-600 transition-all font-bold tracking-widest text-xs">
+                    <i class="fab fa-whatsapp text-lg"></i> CONNECT VIA WHATSAPP
+                </a>
+            </div>
+        </div>
+    </div>
+        </section>
+    </main>
+
+     <div id="portal-modal" class="portal-overlay">
+              <div class="orb-glow-portal"></div>
+              <div id="main-panel" class="glass-panel w-full max-w-lg p-10 relative overflow-hidden">
+              <button onclick="closePortal()" class="absolute top-6 right-6 text-white/40 hover:text-white z-10">
+                  <i class="fas fa-times text-xl"></i>
+              </button>
+      
+            <div class="text-center mb-10 relative z-10">
+              <span class="text-indigo-400 font-bold tracking-[0.3em] uppercase text-[10px] mb-2 block">New Intake 2026</span>
+              <h1 class="text-2xl font-bold tracking-tight text-white">Please fill in these details to continue and review your personal information.</h1>
+              <p class="text-white/40 text-sm mt-4">Techlab_rwanda Admission Portal</p>
+            </div>
+      
+           <form id="application-form" class="space-y-6 relative z-10">
+              <div class="space-y-5">
+                  <div>
+                      <label class="text-xs font-semibold text-white/60 ml-1 uppercase tracking-wider">Full Name</label>
+                      <input type="text" id="fullname" placeholder="Enter your full name" required class="glass-input w-full px-5 py-4 rounded-2xl text-sm border border-white/10 text-white">
+                  </div>
+                  <div>
+                      <label class="text-xs font-semibold text-white/60 ml-1 uppercase tracking-wider">University / School (Rwanda Only)</label>
+                      <input type="text" id="school" placeholder="Type school name (UR, IPRC, ULK...)" required class="glass-input w-full px-5 py-4 rounded-2xl text-sm border border-white/10 text-white">
+                      <p id="school-error" class="text-[10px] text-red-400 mt-1 hidden italic">Institution not recognized.</p>
+                      <p id="school-success" class="text-[10px] text-green-400 mt-1 hidden italic font-bold">Verified Institution</p>
+                  </div>
+                  <div class="grid grid-cols-2 gap-5">
+                      <input type="tel" id="phone" placeholder="Phone" required class="glass-input w-full px-5 py-4 rounded-2xl text-sm border border-white/10 text-white">
+                      <input type="email" id="email" placeholder="Email" required class="glass-input w-full px-5 py-4 rounded-2xl text-sm border border-white/10 text-white">
+                  </div>
+              </div>
+      
+              <div class="space-y-4">
+                      <div class="ml-1">
+                          <h4 class="text-sm font-bold text-white tracking-wide">Statement of Purpose</h4>
+                          <p class="text-[11px] text-white/40 mt-1 leading-relaxed">Please upload your letter describing your goals for Techlab.</p>
+                      </div>
+                  <div onclick="document.getElementById('file-input').click()" class="cursor-pointer group p-5 rounded-3xl border-2 border-dashed border-white/10 hover:border-indigo-500/50 transition-all flex items-center gap-5 bg-black/20">
+                      <div class="w-14 h-12 bg-indigo-600 rounded-lg flex items-center justify-center shadow-lg"><i class="fas fa-file-alt text-white"></i></div>
+                      <div>
+                          <h4 id="file-name" class="text-white font-medium text-sm truncate max-w-[150px]">Upload Document</h4>
+                          <p class="text-white/30 text-[10px] uppercase">PDF/Word (Max 10MB)</p>
+                      </div>
+                  </div>
+                  <input type="file" id="file-input" class="hidden" accept=".pdf,.doc,.docx" required>
+              </div>
+      
+              <button type="submit" id="submit-btn" disabled class="w-full py-5 rounded-2xl bg-indigo-600 disabled:opacity-30 disabled:cursor-not-allowed font-bold text-white transition-all shadow-xl hover:bg-indigo-500">
+                  Submit Application via Gmail
+              </button>
+           </form>
+        </div>
+
+        <div id="access-card" class="hidden access-card w-full max-w-sm p-8 text-center shadow-2xl relative">
+            <button onclick="closePortal()" class="absolute top-4 right-4 text-white/40"><i class="fas fa-times"></i></button>
+            <div class="mb-6 flex justify-center"><div class="w-20 h-20 bg-indigo-600/20 rounded-full flex items-center justify-center border border-indigo-500/50"><i class="fas fa-user-clock text-indigo-400 text-3xl"></i></div></div>
+            <h2 class="text-xl font-bold mb-2">Waiting Access</h2>
+             <div class="text-[10px] text-indigo-400 font-bold uppercase tracking-widest mb-6">Verification in Progress, Stay connect to your email to check confirmation</div>
+            <div class="space-y-4 text-left bg-black/40 p-5 rounded-2xl border border-white/5 mb-6">
+                <div><p class="text-[9px] text-white/40 uppercase font-bold">Applicant Name</p><p id="card-name" class="text-sm font-medium">---</p></div>
+                <div><p class="text-[9px] text-white/40 uppercase font-bold">Institution</p><p id="card-school" class="text-sm font-medium">---</p></div>
+                <div class="flex justify-between"><div><p class="text-[9px] text-white/40 uppercase font-bold">Status</p><p class="text-[10px] text-yellow-400 font-bold">PENDING REVIEW</p></div><p class="text-xs font-medium">2026</p></div>
+            </div>
+            <p class="text-white/50 text-[11px] italic mb-4">"Check your email for confirmation."</p>
+        </div>
+    </div>
+    
+<div id="techlab-secondary-experience" style="display: none; position: fixed; inset: 0; z-index: 99999; overflow-y: auto; background: #020617; scroll-behavior: smooth;">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'accent-cyan': '#06b6d4',
+                        'accent-indigo': '#6366f1',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+        #techlab-secondary-experience { font-family: 'Inter', sans-serif; }
+        
+        /* Background & Mesh */
+        .welcome-container {
+            position: relative;
+            background: #020617;
+            overflow: hidden;
+            background-image: radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.15) 0px, transparent 50%);
+        }
+
+        .blob {
+            position: absolute; width: 500px; height: 500px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.2), rgba(6, 182, 212, 0.2));
+            filter: blur(100px); border-radius: 50%; z-index: 0;
+            animation: float-blob 20s infinite linear;
+        }
+        @keyframes float-blob {
+            0% { transform: translate(-10%, -10%) rotate(0deg); }
+            100% { transform: translate(-10%, -10%) rotate(360deg); }
+        }
+
+        /* Original Animations */
+        .animate-gradient {
+            background: linear-gradient(to right, #4f46e5, #06b6d4, #10b981, #4f46e5);
+            background-size: 200% auto; -webkit-background-clip: text;
+            background-clip: text; -webkit-text-fill-color: transparent;
+            animation: gradientMove 3s linear infinite;
+        }
+        @keyframes gradientMove { to { background-position: 200% center; } }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .card-3d {
+            background: rgba(31, 41, 55, 0.6); backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease;
+        }
+        .card-3d:hover { transform: translateY(-5px); border-color: #6366f1; }
+
+        /* Modal Styles */
+        #form-modal {
+            display: none; position: fixed; inset: 0; z-index: 10000;
+            background: rgba(2, 6, 23, 0.95); backdrop-filter: blur(12px);
+            align-items: center; justify-content: center; padding: 20px;
+        }
+        .scan-line {
+            width: 100%; height: 2px; position: absolute; top: 0;
+            background: linear-gradient(90deg, transparent, #06b6d4, transparent);
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan { 0% { top: 0%; } 100% { top: 100%; } }
+        .floating { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .pulse-ring { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.5); opacity: 0; } }
+        .custom-scrollbar::-webkit-scrollbar {
+        width: 5px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #4f46e5;
+       border-radius: 10px;
+        }
+    </style>
+
+    <div class="relative min-h-screen">
+         <canvas id="bg-canvas" class="fixed top-0 left-0 -z-10"></canvas>
+
+    <nav class="fixed top-0 w-full z-40 bg-slate-950/50 border-b border-white/5 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <img src="https://image2url.com/r2/default/images/1769332907465-0ec91cee-2f68-49b7-af8f-df6ac7526b84.jpg" class="h-10 w-10 rounded-lg border border-cyan-500/30 shadow-lg shadow-cyan-500/10" alt="TechLab Logo" onerror="this.src='https://placehold.co/40x40/4f46e5/ffffff?text=TL'">
+                    <span class="text-xl font-black tracking-tighter text-accent-cyan">Tech<span class="text-accent-cyan">Lab</span>_Rwanda</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8 text-sm font-bold text-gray-300">
+                    <a href="app.html" class="hover:text-accent-cyan transition">Home</a>
+                    <a href="#programs" class="hover:text-accent-cyan transition">Programs</a>
+                    <a href="#gallery" class="hover:text-accent-cyan transition">Actions</a>
+                    <a href="#Yes" class="hover:text-accent-cyan transition">Contact</a>
+                    <button onclick="openForm()" class="bg-accent-indigo hover:bg-indigo-600 px-6 py-2 rounded-full font-bold text-sm transition shadow-lg shadow-indigo-500/20 text-white">Apply Now</button>
+                </div>
+
+                <button onclick="toggleMobileMenu()" class="md:hidden text-white text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <div id="mobile-nav-link" class="md:hidden flex flex-col space-y-4 mt-4 text-center">
+                <a href="app.html" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-accent-cyan py-2">Home</a>
+                <a href="#programs" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-accent-cyan py-2">Programs</a>
+                <a href="#gallery" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-accent-cyan py-2">Actions</a>
+                <a href="#Yes" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-accent-cyan py-2">Contact</a>
+                <button onclick="openForm(); toggleMobileMenu();" class="bg-accent-indigo text-white px-6 py-2 rounded-full font-bold text-sm mb-4">Apply Now</button>
+            </div>
+        </div>
+    </nav>
+
+        <section id="welcome" class="welcome-container flex flex-col items-center justify-center min-h-screen px-4 text-center">
+        <div class="blob" style="top: 10%; left: 10%;"></div>
+        <div class="blob" style="bottom: 10%; right: 10%; background: rgba(16, 185, 129, 0.2); animation-delay: -5s;"></div>
+
+        <div class="reveal z-10">
+            <span class="text-accent-cyan font-bold tracking-[0.3em] uppercase text-[10px] mb-6 block border border-accent-cyan/30 py-2 px-6 rounded-full w-fit mx-auto bg-accent-cyan/10 backdrop-blur-sm">New Intake 2026</span>
+            <h1 class="text-5xl sm:text-8xl font-black text-white leading-tight">
+                Welcome as <br>
+                <span class="animate-gradient">Secondary Level</span> <br>
+                Students
+            </h1>
+        </div>
+
+        <p class="reveal z-10 mt-8 text-gray-400 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed" style="transition-delay: 0.2s;">
+            TechLab is an ICT training and internship center focused on empowering students with practical technology skills. We train, mentor, and prepare students for real-world careers.
+        </p>
+
+        <div class="reveal z-10 mt-12" style="transition-delay: 0.4s;">
+            <button onclick="openForm()" class="group relative inline-flex items-center justify-center px-12 py-5 font-bold text-white transition-all duration-300 bg-green-600 rounded-2xl hover:bg-green-500 hover:scale-105 shadow-[0_10px_40px_rgba(22,163,74,0.3)]">
+                <i class="fas fa-paper-plane mr-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                Register Now
+            </button>
+        </div>
+    </section>
+
+        <section id="programs" class="py-24 bg-[#0d1117]/80">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 reveal">
+                <h3 class="text-3xl sm:text-4xl font-bold text-white">Our Training Programs</h3>
+                <div class="h-1.5 w-24 bg-accent-indigo mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="card-3d p-8 rounded-2xl reveal hover:border-accent-indigo">
+                    <div class="w-14 h-14 bg-accent-indigo/10 rounded-lg flex items-center justify-center mb-6 border border-accent-indigo/20">
+                        <i class="fas fa-microchip text-2xl text-accent-indigo"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Computer System & Architecture</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Understand hardware, operating systems, and computer fundamentals at the core.</p>
+                </div>
+
+                <div class="card-3d p-8 rounded-2xl reveal hover:border-accent-cyan" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-accent-cyan/10 rounded-lg flex items-center justify-center mb-6 border border-accent-cyan/20">
+                        <i class="fas fa-network-wired text-2xl text-accent-cyan"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Networking</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Master network configuration, security protocols, and cloud infrastructure.</p>
+                </div>
+
+                <div class="card-3d p-8 rounded-2xl reveal hover:border-emerald-500" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-emerald-500/10 rounded-lg flex items-center justify-center mb-6 border border-emerald-500/20">
+                        <i class="fas fa-code text-2xl text-emerald-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Software Development</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Learn modern coding practices, front-end and back-end development, and databases.</p>
+                </div>
+
+                <div class="card-3d p-8 rounded-2xl reveal hover:border-amber-500" style="transition-delay: 0.3s;">
+                    <div class="w-14 h-14 bg-amber-500/10 rounded-lg flex items-center justify-center mb-6 border border-amber-500/20">
+                        <i class="fas fa-bolt text-2xl text-amber-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Electrical and Electronics technology</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Practical training in circuit design, power systems, and automation control.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="gallery" class="py-16 md:py-24 bg-[#020617]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-accent-indigo font-bold uppercase text-sm">The Experience</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">See Our Students in Action</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="animated-card group bg-[#0d1117] p-4 rounded-xl shadow-xl overflow-hidden cursor-pointer transform hover:translate-y-[-5px] transition-all duration-500 ease-in-out hover:shadow-3xl hover:border-b-4 hover:border-accent-indigo">
+                    <img src="https://image2url.com/r2/default/images/1769332802991-1cb4b217-ac0c-47e1-b6de-5be6cc7bc253.jpg" alt="Student working on a laptop" class="rounded-lg object-cover w-full h-48 sm:h-64 transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800';" />
+                    <div class="mt-4 text-center">
+                        <p class="font-semibold text-lg text-white">Electronics & Electrical tracks</p>
+                        <p class="text-sm text-gray-400">Build electronic and electrical projects</p>
+                    </div>
+                </div>
+                
+                <div class="animated-card group bg-[#0d1117] p-4 rounded-xl shadow-xl overflow-hidden cursor-pointer transform hover:translate-y-[-5px] transition-all duration-500 ease-in-out hover:shadow-3xl hover:border-b-4 hover:border-accent-cyan">
+                    <img src="https://image2url.com/r2/default/images/1769332838263-942d2d84-0679-4371-9586-4b41da9ea0e7.jpg" alt="Robotics workshop" class="rounded-lg object-cover w-full h-48 sm:h-64 transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800';" />
+                    <div class="mt-4 text-center">
+                        <p class="font-semibold text-lg text-white">IoT & Robotics system</p>
+                        <p class="text-sm text-gray-400">Web design & Technology Track</p>
+                    </div>
+                </div>
+                
+                <div class="animated-card group bg-[#0d1117] p-4 rounded-xl shadow-xl overflow-hidden cursor-pointer transform hover:translate-y-[-5px] transition-all duration-500 ease-in-out hover:shadow-3xl hover:border-b-4 hover:border-accent-indigo">
+                    <img src="https://image2url.com/r2/default/images/1769332863405-bfef8571-0999-4e07-9a81-b3ce89caedfe.jpg" alt="Networking setup" class="rounded-lg object-cover w-full h-48 sm:h-64 transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&q=80&w=800';" />
+                    <div class="mt-4 text-center">
+                        <p class="font-semibold text-lg text-white">Network Configuration</p>
+                        <p class="text-sm text-gray-400">Networking Track</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+        <section id="Yes" class="py-24 bg-[#0d1117]/50 border-t border-gray-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row justify-between items-center space-y-12 lg:space-y-0 reveal">
+                <div class="text-center lg:text-left flex-1">
+                    <h3 class="text-4xl font-bold text-white mb-6">Find Us</h3>
+                    <div class="flex items-center justify-center lg:justify-start space-x-4 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-accent-cyan/20 flex items-center justify-center text-accent-cyan"><i class="fas fa-location-dot"></i></div>
+                        <p class="text-xl text-gray-300">Nyarugenge, Kigali, Rwanda</p>
+                    </div>
+                    <p class="mt-2 text-gray-400 max-w-lg">
+                        We are located in the heart of Kigali's techLab, easily accessible for students from across the region.
+                    </p> <br>
+                    <button onclick="openForm()" class="group relative inline-flex items-center justify-center px-12 py-5 font-bold text-white transition-all duration-300 bg-green-600 rounded-2xl hover:bg-green-500 hover:scale-105 shadow-[0_10px_40px_rgba(22,163,74,0.3)]">
+                        <i class="fas fa-paper-plane mr-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                        Take Seatplace Now!
+                    </button>
+                </div>
+
+                <div class="innovative-card p-10 rounded-3xl w-full max-w-md border border-gray-700/50 bg-[#0d1117]">
+                    <h4 class="text-2xl font-bold text-white mb-8 text-center">Get Started Today</h4>
+                    <div class="space-y-6 text-gray-300">
+                        <div class="flex items-center group"><i class="fas fa-phone mr-4 text-accent-indigo"></i> (+250) 794934827</div>
+                        <div class="flex items-center group"><i class="fas fa-phone mr-4 text-accent-indigo"></i> (+250) 794685710</div>
+                        <div class="flex items-center group"><i class="fas fa-envelope mr-4 text-accent-indigo"></i> techlabrwanda@gmail.com</div>
+                    </div>
+                    <a href="https://wa.me/250794934827" target="_blank" class="mt-10 w-full flex justify-center items-center px-6 py-5 rounded-2xl font-bold text-white bg-green-500 hover:bg-green-600 transition-all">
+                        <i class="fab fa-whatsapp text-2xl mr-3"></i> Connect via WhatsApp
+                    </a>
+                </div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+<div id="form-modal" class="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div id="app-container" class="w-full max-w-xl relative z-10 bg-[#0f172a] rounded-3xl border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[95vh] sm:max-h-[90vh]">
+        
+        <div class="overflow-y-auto custom-scrollbar flex-1">
+            
+            <section id="landing-page" class="flex flex-col items-center justify-center p-8 sm:p-12 animate-fade-in relative overflow-hidden">
+                <div class="scan-line"></div>
+                <div class="text-center relative z-20">
+                    <div class="flex flex-col items-center mb-8">
+                        <div class="floating">
+                            <img src="https://image2url.com/r2/default/images/1769332907465-0ec91cee-2f68-49b7-af8f-df6ac7526b84.jpg" alt="TechLab Rwanda Logo" class="h-24 w-24 sm:h-28 sm:w-28 rounded-2xl border-2 border-accent-cyan/50 p-1 bg-gray-900 shadow-2xl shadow-cyan-500/20" onerror="this.onerror=null;this.src='https://placehold.co/120x120/4f46e5/ffffff?text=TL';" />
+                        </div>
+                        <div class="mt-6">
+                            <h1 style="font-family: sans-serif;" class="text-3xl sm:text-4xl font-extrabold text-white tracking-widest uppercase">
+                                <span class="text-accent-cyan">TechLab</span>
+                            </h1>
+                            <p class="text-accent-indigo font-bold text-xs sm:text-sm mt-1 tracking-[0.3em] uppercase">
+                                Start Learning, Start Working
+                            </p>
+                        </div>
+                    </div>
+                    <p class="text-base sm:text-lg text-gray-400 mb-10 max-w-md mx-auto leading-relaxed">
+                        Ready to launch your tech career with TechLab? Fill out the form below to initiate your internship application via email.
+                    </p>
+                    <button onclick="showStep('form-page')" class="glow-button bg-accent-indigo hover:bg-indigo-700 text-white font-bold py-4 px-10 rounded-2xl text-lg sm:text-xl w-full flex items-center justify-center mx-auto">
+                        <span>Initialize Registration</span>
+                        <i class="fas fa-bolt ml-3 text-cyan-300"></i>
+                    </button>
+                    <button onclick="closeForm()" class="mt-6 text-gray-500 hover:text-white text-xs tracking-widest uppercase block w-full">Go Back</button>
+                </div>
+            </section>
+
+            <section id="form-page" class="hidden flex flex-col p-6 sm:p-12 animate-fade-in">
+                <div class="mb-6">
+                    <button onclick="showStep('landing-page')" class="flex items-center text-sm font-semibold text-accent-cyan hover:text-white mb-4">
+                        <i class="fas fa-arrow-left mr-2"></i> Back
+                    </button>
+                    <h2 style="font-family: sans-serif;" class="text-xl sm:text-2xl font-bold text-white mb-2 uppercase tracking-tight">Internship Registration Form</h2>
+                    <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Fill in all fields and click submit to send your details to techlab_rwanda via Gmail.</p>
+                </div>
+
+                <form id="registrationForm" class="space-y-4">
+                    <div>
+                        <label class="block text-[10px] uppercase font-bold text-accent-cyan mb-1">Full Name</label>
+                        <input type="text" id="name" required class="w-full p-4 rounded-xl bg-slate-900/50 border border-white/10 text-white focus:border-accent-cyan outline-none transition" placeholder="Enter your full name">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase font-bold text-accent-cyan mb-1">School Name</label>
+                        <input type="text" id="Userschool" required class="w-full p-4 rounded-xl bg-slate-900/50 border border-white/10 text-white focus:border-accent-cyan outline-none transition" placeholder="Current School">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase font-bold text-accent-cyan mb-1">Trade</label>
+                        <select id="trade" required class="w-full p-4 rounded-xl bg-slate-900/50 border border-white/10 text-white focus:border-accent-cyan outline-none transition">
+                            <option value="" disabled selected>Select specialization...</option>
+                            <option>Computer Systems and Architecture</option>
+                            <option>Networking & Security</option>
+                            <option>Electronics & Electrical Technology</option>
+                            <option>Software Development</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] uppercase font-bold text-accent-cyan mb-1">Level</label>
+                            <input type="text" id="level" required class="w-full p-4 rounded-xl bg-slate-900/50 border border-white/10 text-white focus:border-accent-cyan outline-none transition" placeholder="eg. L5">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase font-bold text-accent-cyan mb-1">Do you have laptop?</label>
+                            <select id="laptop" required class="w-full p-4 rounded-xl bg-slate-900/50 border border-white/10 text-white focus:border-accent-cyan outline-none transition">
+                                <option>Yes</option>
+                                <option>No</option>
+                                <option>I will find it</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="glow-button w-full px-6 py-4 mt-6 font-bold text-lg rounded-2xl text-white bg-accent-indigo hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-500/20">
+                        Submit Application via Gmail
+                    </button>
+                </form>
+            </section>
+
+            <section id="success-card" class="hidden p-8 sm:p-12 text-center animate-fade-in">
+                <div class="relative flex justify-center mb-6">
+                    <div class="absolute h-20 w-20 bg-accent-cyan/20 rounded-full pulse-ring"></div>
+                    <div class="relative h-20 w-20 bg-accent-cyan/10 rounded-full flex items-center justify-center border border-accent-cyan/50">
+                        <i class="fas fa-envelope-open-text text-3xl text-accent-cyan"></i>
+                    </div>
+                </div>
+                <h2 style="font-family: sans-serif;" class="text-2xl font-black text-white mb-4 tracking-tighter uppercase">Application Initiated</h2>
+                <div class="bg-slate-900/50 border border-white/5 rounded-2xl p-6 mb-8">
+                    <p class="text-gray-300 text-sm sm:text-base">
+                        Thank you for applying to <span class="text-accent-cyan font-bold">TechLab Rwanda</span>.
+                    </p>
+                    <div class="h-px w-12 bg-accent-indigo mx-auto my-4"></div>
+                    <p class="text-xs sm:text-sm text-gray-400">
+                        Finalize your submission through Gmail to complete the registration process. You will receive a <span class="text-accent-indigo font-bold underline">Verification Letter</span> on your email after review.To confirm whether your application has been accepted or not.!.
+                    </p>
+                </div>
+                <button onclick="closeForm()" class="text-xs font-bold tracking-widest text-accent-cyan hover:text-white transition-colors flex items-center justify-center mx-auto group">
+                    <i class="fas fa-redo-alt mr-2 group-hover:rotate-180 transition-transform"></i>
+                    BACK TO HOME
+                </button>
+            </section>
+        </div>
+    </div>
+</div>
+    <footer class="bg-primary-dark border-t border-gray-700 p-6 text-center">
+        <p class="text-sm text-gray-500">&copy; 2022 TechLab_rwanda. Empowering the future of technology in Rwanda.</p>
+    </footer>
+</div>
+    
+    <footer class="bg-primary-dark border-t border-gray-700 p-6 text-center">
+        <p class="text-sm text-gray-500">&copy; 2022 TechLab_rwanda. Empowering the future of technology in Rwanda.</p>
+    </footer>
+<script>
+    // Navigation & Modal Controls
+    function toggleMobileMenu() {
+        const mobileMenu = document.getElementById('mobile-nav-link');
+        const menuIcon = document.getElementById('menu-icon');
+        const isExpanded = mobileMenu.classList.toggle('hidden');
+        if (isExpanded) {
+            menuIcon.classList.replace('fa-times', 'fa-bars');
+        } else {
+            menuIcon.classList.replace('fa-bars', 'fa-times');
+        }
+    }
+
+    function openForm() { document.getElementById('form-modal').style.display = 'flex'; showStep('landing-page'); }
+    function closeForm() { document.getElementById('form-modal').style.display = 'none'; }
+
+    function showStep(stepId) {
+        ['landing-page', 'form-page', 'success-card'].forEach(s => {
+            const step = document.getElementById(s);
+            if(step) step.classList.add('hidden');
+        });
+        document.getElementById(stepId).classList.remove('hidden');
+    }
+
+    // --- CROSS-PLATFORM GMAIL SUBMISSION ---
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // 1. Capture user inputs
+        const userName = document.getElementById('name').value;
+        const userSchool = document.getElementById('Userschool').value;
+        const userTrade = document.getElementById('trade').value;
+        const userLevel = document.getElementById('level').value;
+        const userLaptop = document.getElementById('laptop').value;
+
+        const recipient = 'techlabrwanda@gmail.com'; 
+        const subject = `Internship Application: ${userName} (${userTrade})`;
+        
+        const bodyRaw = `Dear TechLab_Rwanda Team,
+
+I am writing to apply for an internship opportunity. My details are as follows:
+
+* Full Name: ${userName}
+* School/Institution: ${userSchool}
+* Desired Trade: ${userTrade}
+* Current Level: ${userLevel}
+* Laptop Status: ${userLaptop}
+
+Thank you for considering my application. I look forward to hearing from you.
+
+---
+(Please feel free to add a short cover letter or additional comments above this line before sending.)`;
+
+        // 2. Determine if user is on Mobile or Desktop
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        
+        let finalUrl;
+        if (isMobile) {
+            // Use mailto: for mobile to force the Gmail App to open
+            finalUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyRaw)}`;
+        } else {
+            // Use the Gmail web composer for Desktop
+            finalUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyRaw)}`;
+        }
+
+        // 3. Open Email and show success
+        window.open(finalUrl, '_blank');
+        showStep('success-card');
+    });
+
+    // Background and Animation logic
+    function secondary() {
+        const container = document.getElementById('techlab-secondary-experience');
+        container.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        initSecCanvas();
+        checkReveal();
+    }
+
+    function closeSecondary() {
+        document.getElementById('techlab-secondary-experience').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    const wrap = document.getElementById('techlab-secondary-experience');
+    function checkReveal() {
+        const reveals = document.querySelectorAll('.reveal');
+        reveals.forEach(r => {
+            const rect = r.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100) r.classList.add('active');
+        });
+    }
+    if(wrap) wrap.addEventListener('scroll', checkReveal);
+
+    function initSecCanvas() {
+        const canvas = document.getElementById('bg-canvas-sec');
+        if(!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        let p = Array.from({length: 50}, () => ({x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx: Math.random()-0.5, vy: Math.random()-0.5}));
+        function draw() {
+            if(document.getElementById('techlab-secondary-experience').style.display==='none') return;
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            ctx.fillStyle = 'rgba(6, 182, 212, 0.2)';
+            p.forEach(i => {
+                i.x += i.vx; i.y += i.vy;
+                if(i.x<0 || i.x>canvas.width) i.vx*=-1;
+                if(i.y<0 || i.y>canvas.height) i.vy*=-1;
+                ctx.beginPath(); ctx.arc(i.x, i.y, 1.5, 0, Math.PI*2); ctx.fill();
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+    }
+</script>
+
+<script>
+    
+    function openPortal() { document.getElementById('portal-modal').style.display = 'flex'; }
+    function closePortal() { document.getElementById('portal-modal').style.display = 'none'; }
+
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-nav-links');
+    const menuIcon = document.getElementById('menu-icon');
+
+    menuBtn?.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        menuIcon.classList.toggle('fa-bars', isHidden);
+        menuIcon.classList.toggle('fa-times', !isHidden);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                if (entry.target.id === 'stats') startCounters();
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    function startCounters() {
+        document.querySelectorAll('.counter').forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const update = () => {
+                const count = +counter.innerText;
+                const inc = target / 100;
+                if (count < target) { counter.innerText = Math.ceil(count + inc); setTimeout(update, 20); }
+                else { counter.innerText = target; }
+            };
+            update();
+        });
+    }
+
+    const rwandaInstitutions = [
+        "University of Rwanda", "UR", "CAVM", "CASS", "CBE", "CE", "CMHS", "CST",
+        "Gishari Integrated Polytechnic", "GIP", "Institute of Legal Practice and Development", "ILPD",
+        "Integrated Polytechnic Regional College Ngoma", "IPRC Ngoma",
+        "Integrated Polytechnic Regional College Kigali", "IPRC Kigali",
+        "Integrated Polytechnic Regional College Huye", "IPRC Huye",
+        "Integrated Polytechnic Regional College Karongi", "IPRC Karongi",
+        "Musanze Polytechnic College", "Rwanda Teachers College", "RTC",
+        "Integrated Polytechnic Regional College Tumba", "IPRC Tumba",
+        "Community Integrated Polytechnic", "CIP",
+        "Integrated Polytechnic Regional College Rusizi", "IPRC Rusizi",
+        "IPRC Kitabi", "Byumba School of Nursing And Midwifery",
+        "Kibungo School of Nursing And Midwifery", "Nyagatare School of Nursing And Midwifery",
+        "Rwamagana School of Nursing", "Rwanda Institute for Conservation Agriculture", "RICA",
+        "Eastern African Christian College", "EACC", "Kigali Integrated College", "KIC",
+        "University of Kigali", "UoK", "Ruli Higher Institute of Health", "RHIH",
+        "University of Lay Adventists of Kigali", "UNILAK",
+        "Adventist University of Central and East Africa", "AUCA",
+        "African Leadership University", "ALU", "Akilah Institute for Women", "AIWK",
+        "East African University Rwanda", "EAUR", "Carnegie Mellon University Rwanda", "CMUR",
+        "Catholic Institute of Kabgayi", "ICK", "Catholic University of Rwanda", "CUR",
+        "Hanika Anglican Integrated Polytechnic", "HAIP", "University Of Kibungo", "UNIK",
+        "Muhabura Integrated Polytechnic College", "MIPC", "Institute of Applied Sciences Ruhengeri", "INES",
+        "Institut Superieur Pedagogique de Gitwe", "ISPG", "Kibogora Polytechnic", "KP",
+        "Premier ECDE Teachers College", "PECDTC", "Kigali Independent University", "ULK",
+        "KIM University", "Mount Kenya University", "MKU", "Protestant Institute of Arts & Social Sciences", "PIASS",
+        "University of Tourism, Technology and Business Studies", "UTB",
+        "University of Technology and Arts of Byumba", "UTAB", "University of Global Health Equity", "UGHE"
+    ];
+
+    const schoolInput = document.getElementById('school');
+    const fileInput = document.getElementById('file-input');
+    const submitBtn = document.getElementById('submit-btn');
+    let isSchoolValid = false, isFileReady = false;
+
+    // Corrected School Validation Logic
+    schoolInput.addEventListener('input', (e) => {
+        const val = e.target.value.toLowerCase().trim();
+        
+        // Match against list for the "Success" checkmark
+        const isRecognized = rwandaInstitutions.some(uni => uni.toLowerCase() === val || uni.toLowerCase().includes(val));
+        
+        // We set isSchoolValid to true if it's recognized OR if the user has typed a custom name (> 3 chars)
+        // This prevents the "Form Not Sending" error if their school isn't in the list
+        isSchoolValid = (isRecognized && val.length > 1) || val.length > 3;
+        
+        // Visual feedback
+        if(document.getElementById('school-success')) document.getElementById('school-success').classList.toggle('hidden', !isRecognized);
+        if(document.getElementById('school-error')) document.getElementById('school-error').classList.toggle('hidden', isSchoolValid || val === "");
+        
+        schoolInput.classList.toggle('valid', isSchoolValid);
+        updateSubmit();
+    });
+
+    fileInput.addEventListener('change', function(e) {
+        if (e.target.files[0]) {
+            const statusEl = document.getElementById('upload-status');
+            const nameEl = document.getElementById('file-name');
+            const progressEl = document.getElementById('progress-bar');
+            const percentEl = document.getElementById('percentage-text');
+
+            if(nameEl) nameEl.textContent = e.target.files[0].name;
+            if(statusEl) statusEl.classList.remove('hidden');
+            
+            let p = 0; 
+            const int = setInterval(() => {
+                p += 10; 
+                if(progressEl) progressEl.style.width = p + '%';
+                if(percentEl) percentEl.textContent = p + '%';
+                
+                if (p >= 100) { 
+                    clearInterval(int); 
+                    isFileReady = true; 
+                    updateSubmit(); 
+                }
+            }, 50);
+        }
+    });
+
+    function updateSubmit() {
+        // Form is ready if school is filled and file is done
+        const ready = isSchoolValid && isFileReady;
+        if(submitBtn) {
+            submitBtn.disabled = !ready;
+            submitBtn.classList.toggle('btn-ready', ready);
+            // Visual helper to show button is active
+            submitBtn.style.opacity = ready ? "1" : "0.5";
+            submitBtn.style.cursor = ready ? "pointer" : "not-allowed";
+        }
+    }
+
+    document.getElementById('application-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('fullname').value;
+        const school = schoolInput.value;
+        const phone = document.getElementById('phone').value;
+        const email = document.getElementById('email').value;
+        const docName = fileInput.files[0] ? fileInput.files[0].name : "No file";
+
+        const recipient = 'techlabrwanda@gmail.com';
+        const subject = encodeURIComponent(`Internship Application: ${name}`);
+        const body = encodeURIComponent(`Dear TechLab Team,\n\nI wish to apply for an internship.\n\nName: ${name}\nSchool: ${school}\nPhone: ${phone}\nEmail: ${email}\nAttached Document: ${docName}\n\nThank you.`);
+
+        // Update Access Card
+        if(document.getElementById('card-name')) document.getElementById('card-name').textContent = name;
+        if(document.getElementById('card-school')) document.getElementById('card-school').textContent = school;
+
+        // Visual Transition
+        if(document.getElementById('main-panel')) document.getElementById('main-panel').classList.add('hidden');
+        if(document.getElementById('access-card')) document.getElementById('access-card').classList.remove('hidden');
+
+        setTimeout(() => {
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            if (isMobile) {
+                window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+            } else {
+                window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${subject}&body=${body}`, '_blank');
+            }
+        }, 1500);
+    });
+</script>
+</body>
+</html>
